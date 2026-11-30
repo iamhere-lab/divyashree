@@ -118,6 +118,13 @@
     if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
     if (err) err.textContent = msg || "";
   }
+  function consentOk(form) {
+    var cb = form.querySelector('input[name="consent"]'), ce = form.querySelector(".consent-err");
+    var ok = !cb || cb.checked;
+    if (ce) ce.textContent = ok ? "" : "Please tick the box to agree to be contacted.";
+    if (cb) cb.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  }
   function validate(form) {
     var ok = true, first = null;
     var name = form.elements.name.value.trim();
@@ -133,6 +140,7 @@
     var email = (form.elements.email ? form.elements.email.value.trim() : "");
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError(form, "email", "Please enter a valid email address."); ok = false; first = first || form.elements.email; }
     else setError(form, "email", "");
+    if (!consentOk(form)) { ok = false; first = first || form.querySelector('input[name="consent"]'); }
     return { ok: ok, first: first, name: name, cc: cc, digits: digits, email: email };
   }
 
